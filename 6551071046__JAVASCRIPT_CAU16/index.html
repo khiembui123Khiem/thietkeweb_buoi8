@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 16 - Hình Trụ</title>
+</head>
+<body>
+    <h2>Bài 16 - Đối tượng Hình Trụ trong JavaScript</h2>
+
+    <div id="output" style="font-size:18px; font-family:Arial;"></div>
+
+    <script>
+      
+        let HinhTru = {
+            radius: 10,
+            height: 15,
+
+          
+            theTich: function () {
+                return Math.PI * this.radius * this.radius * this.height;
+            },
+
+            
+            dienTichToanPhan: function () {
+                return 2 * Math.PI * this.radius * this.height + 2 * Math.PI * this.radius * this.radius;
+            }
+        };
+
+        let result = "<b>a)</b> Thể tích hình trụ ban đầu (r = 10, h = 15): " + HinhTru.theTich().toFixed(2) + " cm³<br>";
+
+    
+        HinhTru.height = 30;
+        result += "<b>b)</b> Chiều cao sau khi cập nhật: " + HinhTru.height + "<br>";
+        result += "Diện tích toàn phần của hình trụ: " + HinhTru.dienTichToanPhan().toFixed(2) + " cm²";
+
+  
+        document.getElementById("output").innerHTML = result;
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy Tính Lãi Suất Đơn Giản</title>
+</head>
+<body>
+    <h2>Máy Tính Lãi Suất Đơn - JavaScript (Math)</h2>
+
+    <label>Số tiền gốc (VND): </label>
+    <input type="number" id="principal" placeholder="Nhập số tiền gốc"><br><br>
+
+    <label>Lãi suất hàng năm (%): </label>
+    <input type="number" id="rate" placeholder="Ví dụ: 7"><br><br>
+
+    <label>Số năm gửi: </label>
+    <input type="number" id="years" placeholder="Ví dụ: 3"><br><br>
+
+    <button onclick="tinhLai()">Tính lãi</button>
+
+    <h3>Kết quả:</h3>
+    <div id="result" style="font-size:18px;"></div>
+
+    <script>
+        function tinhLai() {
+            let P = Number(document.getElementById("principal").value); 
+            let r = Number(document.getElementById("rate").value) / 100; 
+            let n = Number(document.getElementById("years").value); 
+
+ 
+            if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r < 0 || n <= 0) {
+                document.getElementById("result").innerHTML = "⚠️ Vui lòng nhập đầy đủ và hợp lệ!";
+                return;
+            }
+
+        
+            let interest = P * r * n;
+            let total = P + interest;
+
+            
+            document.getElementById("result").innerHTML =
+                "📌 Lãi nhận được: " + Math.round(interest) + " VND<br>" +
+                "📌 Tổng tiền sau " + n + " năm: " + Math.round(total) + " VND";
+        }
+    </script>
+</body>
+</html>
